@@ -6,7 +6,7 @@
 DataSet from_file(const std::string& path, const std::string& pattern) {
 	std::ifstream f(path, std::ios::binary);
 	if (!f)
-		throw std::runtime_error("Ne udalos otkryt fail: " + path);
+		throw std::runtime_error("Не удалось открыть файл: " + path);
 	std::string text((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
 	return { text, pattern };
 }
