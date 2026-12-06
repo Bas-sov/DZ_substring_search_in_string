@@ -1,4 +1,15 @@
 #include "dataset.h"
+#include <fstream>
+#include <stdexcept>
+
+
+DataSet from_file(const std::string& path, const std::string& pattern) {
+	std::ifstream f(path, std::ios::binary);
+	if (!f)
+		throw std::runtime_error("Ne udalos otkryt fail: " + path);
+	std::string text((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+	return { text, pattern };
+}
 
 
 std::string repeat(const std::string& s, std::size_t times) {
@@ -16,15 +27,19 @@ std::vector<DataSet> all_datasets() {
 		{ repeat("a", 100000), "aabaa" },
 		{ "", "" },
 		{ "c", "abababc" },
-		{ "aab", "aacaac" },
 		{ "anything at all", "" },
 		{ repeat("short", 1000), "shortshort" },
 		{ "exactly the same", "exactly the same" },
 		{ "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","ABCD" }, //bm
 		{ "the quick brown fox jumps over the lazy dog","lazy" }, //bm
-		{ "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","ab" }, //bm
-		{ "hello world", "world" },
-		{ "abcdef", "gh" },
-		{ "abc", "" }
+		{ repeat("A", 10000), "a" }, //bm
+		{ "qwertyuiop", "QWERTYUIOP" },
+		// Тесты по файлам
+		from_file("data/evgenyi_onegin.txt", "любовь"),
+		from_file("data/evgenyi_onegin.txt", "Татьяна"),
+		from_file("data/evgenyi_onegin.txt", "бабаба"),
+		from_file("data/geroi_nashego_vremeni.txt", "любовь"),
+		from_file("data/geroi_nashego_vremeni.txt", "Азамат"),
+		from_file("data/geroi_nashego_vremeni.txt", "абабаб")
 	};
 }

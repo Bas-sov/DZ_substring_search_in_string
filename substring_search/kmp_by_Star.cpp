@@ -30,11 +30,8 @@ int kmp_by_Star(const DataSet& dataset)
 	const std::string& text = dataset.text;
 	const std::string& pattern = dataset.pattern;
 
-	const int n = static_cast<int>(text.size());
-	const int m = static_cast<int>(pattern.size());
-
-	if (m == 0) return 0;   // пустой образец — вхождение в позиции 0
-	if (m > n)  return -1;  // образец длиннее текста
+	const int n = dataset.n;
+	const int m = dataset.m;
 
 	const std::vector<int> pi = computePrefixFunction(pattern);
 

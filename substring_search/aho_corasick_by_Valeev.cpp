@@ -182,9 +182,6 @@ int aho_by_Val(const DataSet& dataset)
 	// ищем dataset.pattern в dataset.text
 	// вернуть индекс первого вхождения (с 0) или -1, если вхождения нет
 
-	// пустой pattern -> 0
-	if (dataset.pattern.empty()) return 0;
-
 	AhoCorasick ac;
 	ac.addWord(dataset.pattern);
 

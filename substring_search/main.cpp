@@ -37,7 +37,7 @@ static vector<string> logs;
 void Run(string method_name, Participant p, const DataSet& ds)
 {
 	auto start = chrono::steady_clock::now();
-	int res = p(ds);
+	int res = checked_call(p, ds);
 	auto stop = chrono::steady_clock::now();
 	auto time = chrono::duration_cast<chrono::nanoseconds>(stop - start).count();
 
